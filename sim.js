@@ -2,12 +2,12 @@
 const W = 800, HALF = 25, WALK = 4, DASH_V = 12, DASH_T = 10,
   STUN = 18, SPECIAL_CD = 180, ROUND_T = 60 * 60, INTRO_T = 90, END_T = 120, KB_V = 14;
 
-// Reaches match the Brawler Girl sprites drawn at 2x.
+// Reaches are the Brawler Girl sprites at 2x plus 10px of leeway.
 const MOVES = {
-  punch:  { start: 5,  active: 4, rec: 8,  reach: 45, dmg: 5 },
-  kick:   { start: 9,  active: 5, rec: 12, reach: 55, dmg: 8 },
-  spunch: { start: 14, active: 5, rec: 16, reach: 55, dmg: 15 },
-  skick:  { start: 18, active: 6, rec: 20, reach: 45, dmg: 20 },
+  punch:  { start: 5,  active: 4, rec: 8,  reach: 55, dmg: 5 },
+  kick:   { start: 9,  active: 5, rec: 12, reach: 65, dmg: 8 },
+  spunch: { start: 14, active: 5, rec: 16, reach: 65, dmg: 15 },
+  skick:  { start: 18, active: 6, rec: 20, reach: 55, dmg: 20 },
 };
 
 function newFighter(x) {

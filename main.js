@@ -273,6 +273,11 @@ draw();
 const block = e => e.preventDefault();
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'contextmenu']) document.addEventListener(ev, block, { passive: false });
 document.addEventListener('touchmove', block, { passive: false });
+// Blocking touchstart stops every browser gesture (double-tap zoom when mashing A/B, two-finger pinch
+// with stick + button). Game controls use pointer events, which still fire. Menu buttons and the code box need taps.
+document.addEventListener('touchstart', e => {
+  if (!e.target.closest('input, #menu button, #rematch, #over button')) e.preventDefault();
+}, { passive: false });
 document.addEventListener('selectstart', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
 let lastTouchEnd = 0;
 document.addEventListener('touchend', e => { // double-tap zoom
