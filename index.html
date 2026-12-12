@@ -7,7 +7,9 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, sans-serif;
-    touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
+    touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden;
+    position: fixed; inset: 0; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  input { user-select: text; -webkit-user-select: text; }
   button, input { font: inherit; font-size: 1.2rem; padding: .6rem 1.2rem; border-radius: 8px; border: 0; }
   button { background: #c0392b; color: #fff; cursor: pointer; }
   button:focus-visible, input:focus-visible { outline: 3px solid #f1c40f; }

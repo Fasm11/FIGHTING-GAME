@@ -267,3 +267,16 @@ function draw() {
   if (!showRm) rm.hidden = true;
 }
 draw();
+
+// ---------- Phone lock: no zoom, scroll, selection or long-press menu ----------
+// iOS ignores user-scalable=no and touch-action for pinch, so block the gestures directly.
+const block = e => e.preventDefault();
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'contextmenu']) document.addEventListener(ev, block, { passive: false });
+document.addEventListener('touchmove', block, { passive: false });
+document.addEventListener('selectstart', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => { // double-tap zoom
+  const now = performance.now();
+  if (now - lastTouchEnd < 300 && e.target.tagName !== 'INPUT') e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
